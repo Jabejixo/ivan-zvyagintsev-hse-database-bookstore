@@ -1,0 +1,35 @@
+erDiagram
+    DIM_CUSTOMER ||--o{ FACT_SALES : customer
+    DIM_PRODUCT ||--o{ FACT_SALES : product
+    DIM_DATE ||--o{ FACT_SALES : sale_date
+    DIM_CUSTOMER {
+        bigint customer_key PK
+        bigint customer_id UK
+        text full_name
+        text email
+    }
+    DIM_PRODUCT {
+        bigint product_key PK
+        bigint product_id UK
+        text sku
+        text product_title
+        text category_name
+    }
+    DIM_DATE {
+        integer date_key PK
+        date calendar_date UK
+        smallint year_number
+        smallint month_number
+        text month_name
+    }
+    FACT_SALES {
+        bigint sales_key PK
+        bigint customer_key FK
+        bigint product_key FK
+        integer date_key FK
+        bigint order_id "UNIQUE together with line_no"
+        smallint line_no "part of the same pair"
+        integer quantity
+        numeric unit_price
+        numeric line_revenue
+    }

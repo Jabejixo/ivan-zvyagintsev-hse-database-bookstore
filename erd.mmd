@@ -1,0 +1,64 @@
+erDiagram
+    CUSTOMERS ||--o{ CUSTOMER_ADDRESSES : has
+    CUSTOMERS ||--o{ ORDERS : places
+    CUSTOMER_ADDRESSES ||--o{ ORDERS : ships_to
+    CATEGORIES ||--o{ PRODUCTS : groups
+    ORDERS ||--o{ ORDER_ITEMS : contains
+    PRODUCTS ||--o{ ORDER_ITEMS : sold_as
+    ORDERS ||--o| PAYMENTS : paid_by
+    ORDERS ||--o| SHIPMENTS : delivered_by
+    CUSTOMERS {
+        bigint customer_id PK
+        text email UK
+        text full_name
+        timestamptz registered_at
+    }
+    CUSTOMER_ADDRESSES {
+        bigint customer_id PK, FK
+        bigint address_id PK
+        text city
+        text street
+        text postal_code
+        boolean is_default "UNIQUE customer_id WHERE is_default"
+    }
+    CATEGORIES {
+        bigint category_id PK
+        text name UK
+    }
+    PRODUCTS {
+        bigint product_id PK
+        bigint category_id FK
+        text sku UK
+        text title
+        numeric unit_price
+        boolean active
+    }
+    ORDERS {
+        bigint order_id PK
+        bigint customer_id FK
+        bigint address_id FK "paired with customer_id"
+        timestamptz ordered_at
+        text status
+    }
+    ORDER_ITEMS {
+        bigint order_id PK, FK
+        smallint line_no PK
+        bigint product_id FK
+        integer quantity
+        numeric unit_price
+    }
+    PAYMENTS {
+        bigint payment_id PK
+        bigint order_id FK, UK
+        timestamptz paid_at
+        numeric amount
+        text method
+        text status
+    }
+    SHIPMENTS {
+        bigint shipment_id PK
+        bigint order_id FK, UK
+        timestamptz shipped_at
+        timestamptz delivered_at
+        text tracking_code UK
+    }
